@@ -27,9 +27,10 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .mono{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.5px}
   .mono span{color:var(--gold)}
-  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul{display:flex;gap:22px;list-style:none}
   nav ul a{text-decoration:none;font-size:14px;color:var(--muted);letter-spacing:.4px;transition:color .2s}
   nav ul a:hover{color:var(--navy)}
+  nav ul a.active{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:4px}
 
   /* hero */
   .hero{background:var(--navy);color:var(--beige);position:relative;overflow:hidden}
@@ -132,7 +133,9 @@
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:860px){
-    nav ul{display:none}
+    nav .wrap{height:auto;flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:6px;gap:6px}
+    nav ul{gap:18px;overflow-x:auto;width:100%;padding-bottom:6px;white-space:nowrap;scrollbar-width:none}
+    nav ul::-webkit-scrollbar{display:none}
     .about-grid,.two{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
     .stats-row{grid-template-columns:repeat(2,1fr)}
@@ -150,10 +153,11 @@
     <a class="mono" href="#">D<span>.</span>N<span>.</span>M</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#education">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#stats">Stats</a></li>
       <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#achievements">Achievements</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -182,7 +186,7 @@
       <div>
         <p>I'm a Vietnamese engineering student based in Singapore, studying <strong>Computer Engineering</strong> with a second major in <strong>Business (International Trading)</strong> at NTU as an ASEAN Undergraduate Scholar.</p>
         <p>Before NTU, I studied Information Technology at the University of Engineering and Technology, VNU Hanoi, and spent my high-school years competing in Physics Olympiads. That habit of reasoning from first principles still shapes how I write code.</p>
-        <p>Today I spend most of my free time on algorithms (420+ LeetCode problems in C++ and Python) and I work as a Quality Assurance Student Assistant at <strong>AI Singapore</strong>, checking the Vietnamese data used to align large language models. I'm also an undergraduate researcher (URECA) studying how container ships respond to extreme marine weather.</p>
+        <p>Today I spend most of my free time on algorithms (420+ LeetCode problems in C++ and Python) and I help out part-time at <strong>AI Singapore</strong> as a student assistant, supporting quality checks on the Vietnamese data used to align large language models. I'm also an undergraduate researcher (URECA) studying how container ships respond to extreme marine weather.</p>
       </div>
       <dl class="facts">
         <div><dt>University</dt><dd>NTU Singapore</dd></div>
@@ -214,10 +218,10 @@
       </div>
       <div class="item">
         <div class="top"><h3>AI Singapore</h3><span class="date">Sep 2026 – Present</span></div>
-        <div class="sub">Quality Assurance Student Assistant</div>
+        <div class="sub">Part-time Student Assistant · Quality Assurance support</div>
         <ul>
-          <li>Source and cross-check Vietnamese text, audio and image datasets used to align LLMs</li>
-          <li>Review Vietnamese LLM answers, report recurring errors and suggest data fixes</li>
+          <li>Support sourcing and cross-checking of Vietnamese text, audio and image datasets used to align LLMs</li>
+          <li>Help review Vietnamese LLM answers, flag recurring errors and suggest data fixes</li>
         </ul>
       </div>
       <div class="item">
@@ -294,7 +298,7 @@
       <img class="gh-img" src="https://ghchart.rshah.org/4A5D3A/nhatminhdoan221" alt="GitHub contribution chart" loading="lazy" />
       <div class="two">
         <img src="https://streak-stats.demolab.com?user=nhatminhdoan221&background=FAF6EE&border=D4C4A8&ring=4A5D3A&fire=7A5C3E&currStreakNum=1F2A44&sideNums=1F2A44&currStreakLabel=4A5D3A&sideLabels=7A5C3E&dates=7A5C3E&stroke=D4C4A8" alt="Commit streak" loading="lazy" />
-        <img src="https://github-readme-stats.vercel.app/api?username=nhatminhdoan221&show_icons=true&include_all_commits=true&bg_color=FAF6EE&title_color=1F2A44&text_color=3B3A36&icon_color=4A5D3A&border_color=D4C4A8&border_radius=0" alt="GitHub stats" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/nhatminhdoan221/nhatminhdoan221/main/profile-summary-card-output/solarized/3-stats.svg" alt="GitHub stats" loading="lazy" onerror="this.style.display='none'" />
       </div>
     </div>
   </div>
@@ -407,6 +411,13 @@
   // Hiệu ứng hiện dần khi cuộn
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Tô đậm mục đang xem trên thanh menu
+  const navLinks = [...document.querySelectorAll('nav ul a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(sec => spy.observe(sec));
 
   // GitHub (API công khai, không cần token)
   fetch(`https://api.github.com/users/${GITHUB_USERNAME}`)
